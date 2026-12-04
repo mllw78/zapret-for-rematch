@@ -19,8 +19,6 @@ set "GAMEPORTS=7777-7804"
 "%SYN%\tasklist.exe" /FI "IMAGENAME eq winws.exe" | "%SYN%\find.exe" /i "winws.exe" >nul
 if not "%errorlevel%"=="0" goto no_old
 echo Уже работает один или несколько обходов. Новый не запустится.
-echo Запусти driver-stop.bat
-echo и потом запусти этот батник снова.
 pause
 exit /b
 :no_old
@@ -37,7 +35,7 @@ echo Драйвер ещё не освободился после останов
 call :launch
 if "%STARTED%"=="1" goto ok
 echo Обход НЕ запустился.
-echo запусти driver-stop.bat: он снимет обход и службу драйвера.
+echo Запусти driver-stop.bat: он снимет обход и службу драйвера.
 goto end
 
 :ok
