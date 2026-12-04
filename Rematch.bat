@@ -14,8 +14,6 @@ cd /d "%~dp0"
 "%SYN%\tasklist.exe" /FI "IMAGENAME eq winws.exe" | "%SYN%\find.exe" /i "winws.exe" >nul
 if not "%errorlevel%"=="0" goto no_old
 echo Уже работает один или несколько обходов. Новый не запустится.
-echo Запусти driver-stop.bat
-echo и потом запусти этот батник снова.
 pause
 exit /b
 :no_old
